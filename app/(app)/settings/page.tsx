@@ -32,7 +32,7 @@ export default async function SettingsPage() {
           </p>
           {sync ? (
             <div className={`msg ${sync.ok ? 'info' : 'error'}`}>
-              Last sync {dateTime(sync.at)}: {sync.ok ? `${sync.count} order${sync.count === 1 ? '' : 's'} checked.` : sync.error || sync.skipped}
+              Last sync {dateTime(sync.at)}: {sync.ok ? `${sync.count} order${sync.count === 1 ? '' : 's'} saved.${sync.store ? ` Store: ${sync.store}.` : ''}` : sync.error || sync.skipped}
             </div>
           ) : (
             <div className="msg info">Not synced yet.</div>

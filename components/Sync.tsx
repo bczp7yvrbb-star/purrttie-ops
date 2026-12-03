@@ -27,8 +27,13 @@ export function SyncNowButton() {
   async function run() {
     setState({ busy: true });
     try {
-      const r = await fetch('/api/sync?force=1', { method: 'POST' }).then((x) => x.json());
-      if (r.ok) setState({ busy: false, msg: `Done. ${r.count} website order${r.count === 1 ? '' : 's'} checked.` });
+      const r = await fetch('/api/sync?full=1', { method: 'POST' }).then((x) => x.json());
+      if (r.ok) {
+        const where = r.store ? ` Store: ${r.store} (${r.domain}).` : '';
+        const seen = typeof r.found === 'number' ? ` Shopify returned ${r.found} order${r.found === 1 ? '' : 's'}${r.tests ? `, ${r.tests} of them test orders` : ''}.` : '';
+        const access = r.scope ? ` Access: ${r.scope}.` : '';
+        setState({ busy: false, bad: r.count === 0, msg: `Done. ${r.count} website order${r.count === 1 ? '' : 's'} saved.${seen}${where}${access}` });
+      }
       else setState({ busy: false, bad: true, msg: r.error || r.skipped || 'Sync failed.' });
       router.refresh();
     } catch {

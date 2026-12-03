@@ -5,7 +5,7 @@ import 'server-only';
 
 const API_VERSION = process.env.SHOPIFY_API_VERSION || '2026-07';
 
-let cached: { token: string; expires: number } | null = null;
+let cached: { token: string; expires: number; scope: string } | null = null;
 
 export function shopifyReady(): boolean {
   return Boolean(process.env.SHOPIFY_STORE_DOMAIN && process.env.SHOPIFY_CLIENT_ID && process.env.SHOPIFY_CLIENT_SECRET);
@@ -30,8 +30,8 @@ async function token(): Promise<string> {
   if (!res.ok) {
     throw new Error(`Shopify refused the app login (${res.status}). Check the client ID and secret, and that the app is installed on the store.`);
   }
-  const body = (await res.json()) as { access_token: string; expires_in?: number };
-  cached = { token: body.access_token, expires: Date.now() + (body.expires_in ?? 3600) * 1000 };
+  const body = (await res.json()) as { access_token: string; expires_in?: number; scope?: string };
+  cached = { token: body.access_token, expires: Date.now() + (body.expires_in ?? 3600) * 1000, scope: body.scope || '' };
   return body.access_token;
 }
 
@@ -144,17 +144,29 @@ function toPayload(o: ShopifyOrder): OrderPayload {
   };
 }
 
+// Which store the app is really talking to, and what it is allowed to read.
+export async function shopCheck(): Promise<{ store: string; domain: string; scope: string }> {
+  const data: { shop: { name: string; myshopifyDomain: string } } = await gql('query { shop { name myshopifyDomain } }', {});
+  return { store: data.shop.name, domain: data.shop.myshopifyDomain, scope: cached?.scope || '' };
+}
+
 // Every non-test order changed since `since` (or all orders when since is null).
-export async function fetchShopifyOrders(since: string | null): Promise<OrderPayload[]> {
+export async function fetchShopifyOrders(since: string | null): Promise<{ orders: OrderPayload[]; found: number; tests: number }> {
   const out: OrderPayload[] = [];
+  let found = 0;
+  let tests = 0;
   let cursor: string | null = null;
   const query = since ? `updated_at:>='${since}'` : null;
   for (let page = 0; page < 40; page++) {
     const data: { orders: { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: ShopifyOrder[] } } =
       await gql(ORDERS_QUERY, { cursor, query });
-    for (const o of data.orders.nodes) if (!o.test) out.push(toPayload(o));
+    for (const o of data.orders.nodes) {
+      found++;
+      if (o.test) tests++;
+      else out.push(toPayload(o));
+    }
     if (!data.orders.pageInfo.hasNextPage) break;
     cursor = data.orders.pageInfo.endCursor;
   }
-  return out;
+  return { orders: out, found, tests };
 }

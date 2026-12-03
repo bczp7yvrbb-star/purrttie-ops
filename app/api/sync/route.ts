@@ -10,8 +10,9 @@ export const maxDuration = 60;
 // and by the Sync now button (?force=1). Requires the team login (checked in middleware).
 export async function POST(req: Request) {
   if (!dbReady()) return NextResponse.json({ ok: false, error: 'Database not connected' }, { status: 503 });
-  const force = new URL(req.url).searchParams.get('force') === '1';
-  const result = await syncShopify(force);
+  const params = new URL(req.url).searchParams;
+  const full = params.get('full') === '1';
+  const result = await syncShopify(full || params.get('force') === '1', full);
   if (result.ok && !result.skipped && result.count > 0) revalidatePath('/', 'layout');
   return NextResponse.json(result);
 }
