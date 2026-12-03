@@ -35,7 +35,7 @@ export function TrendChart({ days, current, previous, money = true }: { days: st
         {!empty && <path d={area} fill="var(--accent)" opacity="0.12" />}
         {!empty && <path d={path(current)} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinejoin="round" />}
         {!empty && current.length > 0 && <circle cx={x(last)} cy={y(current[last])} r="4.5" fill="var(--accent)" stroke="#fff" strokeWidth="2" />}
-        {!empty && current[peakIdx] > 0 && peakIdx !== last && (
+        {!empty && current[peakIdx] > 0 && peakIdx !== last && x(peakIdx) < W - 90 && (
           <text className="axis" x={x(peakIdx)} y={y(current[peakIdx]) - 8} textAnchor="middle" style={{ fill: 'var(--accent)' }}>
             {fmt(current[peakIdx])}
           </text>
