@@ -3,9 +3,23 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 let client: SupabaseClient | null = null;
 
-// Accept the URL however it was pasted: with or without /rest/v1/ and trailing slashes or spaces.
-function projectUrl(): string {
-  return (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
+// Accept the URL however it was pasted: quotes, a leading "SUPABASE_URL=", no https://, /rest/v1/ on the end,
+// or just the project ID.
+export function projectUrl(): string {
+  let v = (process.env.SUPABASE_URL || '').trim();
+  v = v.replace(/^SUPABASE_URL\s*=\s*/i, '').replace(/^['"`]+|['"`]+$/g, '').trim();
+  if (/^[a-z0-9]{15,30}$/.test(v)) v = `https://${v}.supabase.co`;
+  if (v && !/^https?:\/\//i.test(v)) v = `https://${v}`;
+  v = v.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '').replace(/\/+$/, '');
+  return v;
+}
+
+function cleanKey(): string {
+  return (process.env.SUPABASE_SERVICE_ROLE_KEY || '')
+    .trim()
+    .replace(/^SUPABASE_SERVICE_ROLE_KEY\s*=\s*/i, '')
+    .replace(/^['"`]+|['"`]+$/g, '')
+    .trim();
 }
 
 export function dbReady(): boolean {
@@ -16,7 +30,7 @@ export function dbReady(): boolean {
 export function db(): SupabaseClient {
   if (!dbReady()) throw new Error('Supabase is not connected. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel.');
   if (!client) {
-    client = createClient(projectUrl(), (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim(), {
+    client = createClient(projectUrl(), cleanKey(), {
       auth: { persistSession: false, autoRefreshToken: false },
     });
   }
@@ -50,8 +64,9 @@ export async function dbProblem(): Promise<string | null> {
     return `Database error: ${error.message || m}`;
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    if (/fetch failed|ENOTFOUND|getaddrinfo|Invalid URL/i.test(msg)) {
-      return 'Cannot reach Supabase. In Vercel, check SUPABASE_URL looks like https://xxxx.supabase.co, then redeploy.';
+    if (/fetch failed|ENOTFOUND|getaddrinfo|Invalid URL|supabaseUrl/i.test(msg)) {
+      const got = projectUrl().slice(0, 60) || '(empty)';
+      return `Cannot reach Supabase. The app received SUPABASE_URL as "${got}". In Vercel, set it to exactly https://<your project id>.supabase.co, then redeploy.`;
     }
     return `Database error: ${msg}`;
   }
