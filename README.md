@@ -20,7 +20,7 @@ Built with Next.js, hosted on Vercel (free Hobby plan), data in Supabase (free p
 
 ### 2. Shopify app (for purrttie.com orders)
 1. In Shopify admin go to **Settings**, then **Apps**, then **Develop apps**, then **Build apps in Dev Dashboard**.
-2. Create an app called `Purrttie Ops`. In its version settings give it the Admin API scopes `read_orders` and `read_fulfillments` (add `read_all_orders` if offered, for orders older than 60 days). Release the version.
+2. Create an app called `Purrttie Ops`. In its version settings give it the Admin API scope `read_orders` (add `read_all_orders` too if offered, so orders older than 60 days come in). Release the version.
 3. Install the app on your store.
 4. Open the app's **Settings** and copy the **Client ID** and **Client secret** for step 3.
 
