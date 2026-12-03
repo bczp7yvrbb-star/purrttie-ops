@@ -1,0 +1,51 @@
+{
+  "products": [
+    {"id":"PURR-SPCW-08GM","name":"Snug Pro Cat Wrap","variant":"Grey M","stock":72,"price":125,"sort":10,"uses":["PKG-WRAP-BOX","PKG-TISSUE","PKG-STICKER"]},
+    {"id":"PURR-SPCW-08GL","name":"Snug Pro Cat Wrap","variant":"Grey L","stock":58,"price":125,"sort":20,"uses":["PKG-WRAP-BOX","PKG-TISSUE","PKG-STICKER"]},
+    {"id":"PURR-FLSSPNC-08","name":"Full Stainless Steel Cat Nail Clipper","variant":"","stock":155,"price":26,"sort":30,"uses":["PKG-CLIPPER-BOX"]},
+    {"id":"PURR-NMPPK-08BKL","name":"No Mess Cat Paw Print Kit","variant":"Black","stock":276,"price":15,"sort":40,"uses":["PKG-PAWKIT-BOX","PKG-STICKER","PKG-DELIVERY-BOX-20x15x6"]},
+    {"id":"PURR-NMPPK-08SBL","name":"No Mess Cat Paw Print Kit","variant":"Sky Blue","stock":52,"price":15,"sort":50,"uses":["PKG-PAWKIT-BOX","PKG-STICKER","PKG-DELIVERY-BOX-20x15x6"]},
+    {"id":"PURR-NMPPK-08RDL","name":"No Mess Cat Paw Print Kit","variant":"Red","stock":26,"price":15,"sort":60,"uses":["PKG-PAWKIT-BOX","PKG-STICKER","PKG-DELIVERY-BOX-20x15x6"]},
+    {"id":"PURR-NMPPK-08AGL","name":"No Mess Cat Paw Print Kit","variant":"Apple Green","stock":18,"price":15,"sort":70,"uses":["PKG-PAWKIT-BOX","PKG-STICKER","PKG-DELIVERY-BOX-20x15x6"]},
+    {"id":"PURR-NMPPK-08PKL","name":"No Mess Cat Paw Print Kit","variant":"Pink","stock":22,"price":15,"sort":80,"uses":["PKG-PAWKIT-BOX","PKG-STICKER","PKG-DELIVERY-BOX-20x15x6"]},
+    {"id":"PURR-PEF-082S","name":"Paw-Ever Frame","variant":"Natural Wood, 2 Slots","stock":94,"price":17,"sort":90,"uses":[]},
+    {"id":"PURR-MCHRB-08G","name":"Mini Cat Hair Remover Brush","variant":"Grey","stock":97,"price":9,"sort":100,"uses":[]},
+    {"id":"PURR-MCHRB-08B","name":"Mini Cat Hair Remover Brush","variant":"Blue","stock":97,"price":9,"sort":110,"uses":[]},
+    {"id":"PURR-MCHRB-08P","name":"Mini Cat Hair Remover Brush","variant":"Pink","stock":98,"price":9,"sort":120,"uses":[]},
+    {"id":"PURR-CFGC-08MG","name":"2-in-1 Cat Flea & Grooming Comb","variant":"Mint Green","stock":95,"price":13,"sort":130,"uses":[]},
+    {"id":"PURR-CFGC-08LY","name":"2-in-1 Cat Flea & Grooming Comb","variant":"Lemon Yellow","stock":99,"price":13,"sort":140,"uses":[]},
+    {"id":"PURR-CFGC-08TP","name":"2-in-1 Cat Flea & Grooming Comb","variant":"Taro Purple","stock":48,"price":13,"sort":150,"uses":[]},
+    {"id":"PURR-GCC-08E19","name":"Glide Cat Comb","variant":"E19 Everyday Comb","stock":119,"price":62,"sort":160,"uses":["PKG-GLIDE-BOX","PKG-LEATHER-CASE"]},
+    {"id":"PURR-GCC-08S16","name":"Glide Cat Comb","variant":"S16 Short Coat Comb","stock":119,"price":60,"sort":170,"uses":["PKG-GLIDE-BOX","PKG-LEATHER-CASE"]},
+    {"id":"PURR-GCC-08L22","name":"Glide Cat Comb","variant":"L22 Long Coat Comb","stock":119,"price":67,"sort":180,"uses":["PKG-GLIDE-BOX","PKG-LEATHER-CASE"]},
+    {"id":"PURR-GCC-08F22","name":"Glide Cat Comb","variant":"F22 Fluffy Long Coat Comb","stock":119,"price":73,"sort":190,"uses":["PKG-GLIDE-BOX","PKG-LEATHER-CASE"]}
+  ],
+  "packaging": [
+    {"id":"PKG-WRAP-BOX","name":"Packaging","variant":"Snug Pro Cat Wrap box","stock":330,"sort":1010},
+    {"id":"PKG-PAWKIT-BOX","name":"Packaging","variant":"Paw Print Kit box","stock":350,"sort":1020},
+    {"id":"PKG-CLIPPER-BOX","name":"Packaging","variant":"Nail Clipper box","stock":355,"sort":1030},
+    {"id":"PKG-TISSUE","name":"Packaging","variant":"雪梨纸 tissue paper","stock":330,"sort":1040},
+    {"id":"PKG-STICKER","name":"Packaging","variant":"Purrttie round logo sticker","stock":286,"sort":1050},
+    {"id":"PKG-GLIDE-BOX","name":"Packaging","variant":"Glide Cat Comb box","stock":999,"sort":1060},
+    {"id":"PKG-LEATHER-CASE","name":"Packaging","variant":"Leather case","stock":499,"sort":1070},
+    {"id":"PKG-DELIVERY-BOX-20x15x6","name":"Packaging","variant":"Delivery box 20x15x6cm","stock":35,"sort":1080}
+  ],
+  "bundles": [
+    {"id":"PURR-NMPPK-08BKLF","name":"Paw Print Kit + Paw-Ever Frame","variant":"Black","price":32,"sort":200,"parts":["PURR-NMPPK-08BKL","PURR-PEF-082S"]},
+    {"id":"PURR-NMPPK-08SBLF","name":"Paw Print Kit + Paw-Ever Frame","variant":"Sky Blue","price":32,"sort":201,"parts":["PURR-NMPPK-08SBL","PURR-PEF-082S"]},
+    {"id":"PURR-NMPPK-08RDLF","name":"Paw Print Kit + Paw-Ever Frame","variant":"Red","price":32,"sort":202,"parts":["PURR-NMPPK-08RDL","PURR-PEF-082S"]},
+    {"id":"PURR-NMPPK-08AGLF","name":"Paw Print Kit + Paw-Ever Frame","variant":"Apple Green","price":32,"sort":203,"parts":["PURR-NMPPK-08AGL","PURR-PEF-082S"]},
+    {"id":"PURR-NMPPK-08PKLF","name":"Paw Print Kit + Paw-Ever Frame","variant":"Pink","price":32,"sort":204,"parts":["PURR-NMPPK-08PKL","PURR-PEF-082S"]},
+    {"id":"PURR-BND-08GMNC","name":"Snug Pro Cat Wrap + Nail Clipper","variant":"Wrap M","price":151,"sort":210,"parts":["PURR-SPCW-08GM","PURR-FLSSPNC-08"]},
+    {"id":"PURR-BND-08GLNC","name":"Snug Pro Cat Wrap + Nail Clipper","variant":"Wrap L","price":151,"sort":211,"parts":["PURR-SPCW-08GL","PURR-FLSSPNC-08"]}
+  ],
+  "aliases": [
+    ["purr-spcw-08", "PURR-SPCW-08GM"],
+    ["purr-mchrb-08", "PURR-MCHRB-08B"],
+    ["purr-mchrb-09", "PURR-MCHRB-08P"],
+    ["purr-mchrb-010", "PURR-MCHRB-08G"],
+    ["2-in-1 cat flea & grooming comb / mint green", "PURR-CFGC-08MG"],
+    ["2-in-1 cat flea & grooming comb / lemon yellow", "PURR-CFGC-08LY"],
+    ["2-in-1 cat flea & grooming comb / taro purple", "PURR-CFGC-08TP"]
+  ]
+}
